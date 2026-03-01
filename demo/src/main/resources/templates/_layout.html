@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Java Academy</title>
+	<style>
+		:root{
+			--bg:#f5f7fb;
+			--card:#ffffff;
+			--text:#0f172a;
+			--muted:#64748b;
+			--border:rgba(15,23,42,.08);
+			--shadow:0 8px 28px rgba(15,23,42,.08);
+			--brand:#e11d48;
+			--radius:18px;
+		}
+		*{box-sizing:border-box}
+		body{
+			margin:0;
+			font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+			background:var(--bg);
+			color:var(--text);
+		}
+		a{color:inherit;text-decoration:none}
+		.container{
+			max-width:1100px;
+			margin:0 auto;
+			padding:18px 18px 28px;
+		}
+		/* top nav */
+		.topbar{
+			position:sticky; top:0; z-index:20;
+			background:rgba(245,247,251,.92);
+			backdrop-filter: blur(10px);
+			border-bottom:1px solid var(--border);
+		}
+		.topbar__inner{
+			max-width:1100px;
+			margin:0 auto;
+			padding:14px 18px;
+			display:flex;
+			align-items:center;
+			gap:14px;
+		}
+		.brand{
+			display:flex; align-items:center; gap:10px;
+			font-weight:800;
+		}
+		.brand__dot{
+			width:10px; height:10px; border-radius:999px;
+			background:linear-gradient(135deg,var(--brand),#fb7185);
+			box-shadow:0 0 0 6px rgba(225,29,72,.10);
+		}
+		.nav{
+			display:flex; gap:14px; align-items:center;
+			margin-left:14px;
+			flex:1;
+		}
+		.nav a{
+			padding:8px 10px;
+			border-radius:999px;
+			color:var(--muted);
+			font-weight:700;
+			font-size:13px;
+		}
+		.nav a:hover{background:rgba(15,23,42,.05); color:var(--text)}
+		.nav a.is-active{background:rgba(225,29,72,.10); color:var(--brand)}
+		.actions{
+			display:flex; align-items:center; gap:10px;
+		}
+		.btn{
+			border:1px solid transparent;
+			background:linear-gradient(135deg,var(--brand),#fb7185);
+			color:white;
+			font-weight:800;
+			border-radius:12px;
+			padding:10px 12px;
+			font-size:13px;
+			cursor:pointer;
+			box-shadow:0 10px 24px rgba(225,29,72,.18);
+		}
+		.iconbtn{
+			width:38px; height:38px;
+			border-radius:12px;
+			border:1px solid var(--border);
+			background:var(--card);
+			display:grid; place-items:center;
+			cursor:pointer;
+		}
+		.iconbtn svg{width:18px;height:18px;opacity:.75}
+		/* page header */
+		.page-title{
+			margin:18px 0 2px;
+			font-size:22px;
+			font-weight:900;
+		}
+		.page-sub{
+			margin:0 0 16px;
+			color:var(--muted);
+			font-size:13px;
+		}
+		/* cards */
+		.grid{
+			display:grid;
+			grid-template-columns:repeat(3, 1fr);
+			gap:18px;
+		}
+		@media (max-width: 980px){
+			.grid{grid-template-columns:repeat(2, 1fr);}
+		}
+		@media (max-width: 640px){
+			.grid{grid-template-columns:1fr;}
+			.nav{display:none;}
+		}
+		.card{
+			background:var(--card);
+			border:1px solid var(--border);
+			border-radius:var(--radius);
+			box-shadow:var(--shadow);
+			padding:14px 14px 12px;
+			position:relative;
+			overflow:hidden;
+			min-height:168px;
+		}
+		.card::after{
+			content:"JAVA";
+			position:absolute;
+			right:-20px; top:22px;
+			font-weight:1000;
+			font-size:72px;
+			letter-spacing:6px;
+			color:rgba(15,23,42,.04);
+			transform:rotate(-8deg);
+			pointer-events:none;
+		}
+		.card__top{
+			display:flex;
+			align-items:flex-start;
+			justify-content:space-between;
+			gap:10px;
+			position:relative;
+			z-index:1;
+		}
+		.badge-date{
+			width:46px;
+			border-radius:14px;
+			background:linear-gradient(135deg,var(--brand),#fb7185);
+			color:white;
+			padding:10px 0;
+			display:flex;
+			flex-direction:column;
+			align-items:center;
+			gap:2px;
+			box-shadow:0 12px 22px rgba(225,29,72,.20);
+		}
+		.badge-date__d{font-weight:900;font-size:14px;line-height:1}
+		.badge-date__m{font-weight:800;font-size:10px;opacity:.95;text-transform:uppercase;line-height:1}
+		.badge-date__y{font-weight:700;font-size:9px;opacity:.9;line-height:1}
+		.card__tools{
+			display:flex;
+			gap:6px;
+			opacity:0;
+			pointer-events:none;
+			transform:translateY(6px);
+			transition:opacity .18s ease, transform .18s ease;
+		}
+		.card:hover .card__tools{
+			opacity:1;
+			pointer-events:auto;
+			transform:translateY(0);
+		}
+		.tool{
+			width:30px; height:30px;
+			border-radius:10px;
+			border:1px solid var(--border);
+			background:#fff;
+			display:grid; place-items:center;
+		}
+		.tool svg{width:14px;height:14px;opacity:.65}
+		.card__body{
+			margin-top:10px;
+			display:flex;
+			flex-direction:column;
+			gap:6px;
+			position:relative;
+			z-index:1;
+		}
+		.card__name{
+			font-weight:900;
+			font-size:14px;
+			margin-top:2px;
+		}
+		.meta{
+			display:flex;
+			align-items:center;
+			gap:8px;
+			color:var(--muted);
+			font-size:12px;
+			font-weight:700;
+		}
+		.meta svg{width:14px;height:14px;opacity:.65}
+		/* form */
+		.formwrap{max-width:560px}
+		.formcard{
+			background:var(--card);
+			border:1px solid var(--border);
+			border-radius:var(--radius);
+			box-shadow:var(--shadow);
+			padding:16px;
+		}
+		.formtitle{margin:0 0 4px;font-size:18px;font-weight:900}
+		.formsub{margin:0 0 14px;color:var(--muted);font-size:13px}
+		.field{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+		.label{font-weight:800;font-size:12px;color:rgba(15,23,42,.85)}
+		.input{
+			height:42px;
+			border-radius:12px;
+			border:1px solid var(--border);
+			background:#fff;
+			padding:0 12px;
+			outline:none;
+			font-weight:700;
+			color:var(--text);
+		}
+		.input:focus{box-shadow:0 0 0 4px rgba(225,29,72,.14); border-color:rgba(225,29,72,.35)}
+		.actions-row{display:flex;gap:10px;align-items:center;margin-top:14px}
+		.btn-ghost{
+			background:transparent;
+			color:var(--text);
+			border:1px solid var(--border);
+			box-shadow:none;
+		}
+		.footer{
+			margin-top:26px;
+			padding:18px 0 28px;
+			color:rgba(100,116,139,.9);
+			font-size:11px;
+		}
+	</style>
+</head>
+<body>
+<header class="topbar">
+	<div class="topbar__inner">
+		<div class="brand">
+			<span class="brand__dot"></span>
+			<span>Java Academy</span>
+		</div>
+
+		<nav class="nav">
+			<a th:href="@{/home}" th:classappend="${activeTab} == 'home' ? ' is-active' : ''">Home</a>
+			<a th:href="@{/courses}" th:classappend="${activeTab} == 'courses' ? ' is-active' : ''">Courses</a>
+			<a th:href="@{/course/create}" th:classappend="${activeTab} == 'create' ? ' is-active' : ''">Add Course</a>
+		</nav>
+
+		<div class="actions">
+			<a class="btn" th:href="@{/course/create}">+ New Session</a>
+			<button class="iconbtn" type="button" title="Theme">
+				<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d="M12 3a7 7 0 0 0 0 14 7 7 0 0 0 0-14Z" stroke="currentColor" stroke-width="2"/>
+					<path d="M21 12a9 9 0 1 1-9-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+				</svg>
+			</button>
+		</div>
+	</div>
+</header>
+
+<div layout:fragment="content" class="container">
+	<!-- content -->
+</div>
+
+<footer class="container footer">
+	LẬP TRÌNH ỨNG DỤNG JAVA<br>
+	NguyenNgocDuc - NguyenCaoThanhChung - TranDuyThanh @2026
+</footer>
+</body>
+</html>
+

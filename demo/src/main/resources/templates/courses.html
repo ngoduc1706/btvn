@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{_layout}">
+<head>
+	<meta charset="utf-8">
+	<title>Courses - BigSchool</title>
+	<style>
+		.table-wrap{ overflow-x:auto; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); }
+		.tbl{ width:100%; border-collapse:collapse; font-size:13px; }
+		.tbl th,.tbl td{ padding:12px 14px; text-align:left; border-bottom:1px solid var(--border); }
+		.tbl th{ font-weight:800; color:var(--muted); background:rgba(15,23,42,.02); }
+		.tbl tr:last-child td{ border-bottom:none }
+		.tbl tr:hover td{ background:rgba(15,23,42,.02); }
+		.tbl .num{ width:48px; color:var(--muted); font-weight:700; }
+		.tbl .actions{ white-space:nowrap; }
+		.tbl .actions a,.tbl .actions button{ margin-right:6px; padding:6px 10px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--text); text-decoration:none; display:inline-block; }
+		.tbl .actions a:hover,.tbl .actions button:hover{ background:rgba(225,29,72,.1); border-color:rgba(225,29,72,.3); color:var(--brand); }
+		.alert{ padding:10px 14px; border-radius:12px; margin-bottom:14px; font-size:13px; font-weight:700; }
+		.alert-success{ background:rgba(34,197,94,.12); color:#15803d; }
+		.alert-error{ background:rgba(225,29,72,.12); color:var(--brand); }
+	</style>
+</head>
+<body>
+<div layout:fragment="content" class="container">
+	<h1 class="page-title">Course list</h1>
+	<p class="page-sub">Manage (view, add, edit, delete) courses.</p>
+
+	<div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+	<div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+	<div class="table-wrap">
+		<table class="tbl">
+			<thead>
+				<tr>
+					<th class="num">#</th>
+					<th>Lecture Name</th>
+					<th>Place</th>
+					<th>Category Name</th>
+					<th>Start Date - Time</th>
+					<th>Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="c, stat : ${courses}">
+					<td class="num" th:text="${stat.count}"></td>
+					<td th:text="${c.lecturerName}"></td>
+					<td th:text="${c.place}"></td>
+					<td th:text="${c.categoryName}"></td>
+					<td th:text="${c.startDate != null ? #temporals.format(c.startDate, 'dd/MM/yyyy HH:mm') : ''}"></td>
+					<td class="actions">
+						<a th:href="@{/courses/edit/{id}(id=${c.id})}">Edit</a>
+						<form th:action="@{/courses/delete/{id}(id=${c.id})}" method="post" style="display:inline;" onsubmit="return confirm('Are you sure to delete?');">
+							<button type="submit">Delete</button>
+						</form>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
+</body>
+</html>

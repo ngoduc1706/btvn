@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{_layout}">
+<head>
+	<meta charset="utf-8">
+	<title>Edit Course</title>
+</head>
+<body>
+<div layout:fragment="content" class="container">
+	<div class="formwrap">
+		<div class="formcard">
+			<h1 class="formtitle">Edit Course</h1>
+			<p class="formsub">Update course details.</p>
+
+			<form th:action="@{/courses/edit/{id}(id=${course.id})}" th:object="${course}" method="post">
+				<div class="field">
+					<label class="label" for="lecturerName">Lecture Name</label>
+					<input class="input" type="text" th:field="*{lecturerName}" id="lecturerName" required>
+				</div>
+				<div class="field">
+					<label class="label" for="categoryName">Category Name</label>
+					<input class="input" type="text" th:field="*{categoryName}" id="categoryName" required>
+				</div>
+				<div class="field">
+					<label class="label" for="place">Place</label>
+					<input class="input" type="text" th:field="*{place}" id="place" required>
+				</div>
+				<div class="field">
+					<label class="label" for="startDate">Start Date</label>
+<input class="input" type="text"
+       th:field="*{startDate}"
+       id="startDate"
+       placeholder="dd/MM/yyyy HH:mm"
+       required>
+				</div>
+				<div class="actions-row">
+					<button class="btn" type="submit">Save</button>
+					<a class="btn btn-ghost" th:href="@{/courses}">Cancel</a>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+</body>
+</html>

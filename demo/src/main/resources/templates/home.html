@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{_layout}">
+<head>
+    <meta charset="utf-8">
+    <title>Java Course Management</title>
+</head>
+<body>
+<div layout:fragment="content" class="container">
+   
+    <div class="grid">
+        <div class="card" th:each="c : ${courses}">
+            <div class="card__top">
+                <div class="badge-date" th:if="${c.startDate != null}">
+                    <div class="badge-date__d" th:text="${#temporals.format(c.startDate, 'dd')}"></div>
+                    <div class="badge-date__m" 
+                         style="white-space: nowrap; text-transform: uppercase;" 
+                         th:text="${#temporals.format(c.startDate, 'MMMM')}"></div>
+                    <div class="badge-date__y" th:text="${#temporals.format(c.startDate, 'yyyy')}"></div>
+                </div>
+
+                <div class="card__tools">
+                    <a th:href="@{/courses/edit/{id}(id=${c.id})}" class="tool" title="Sửa">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 20h4l10.5-10.5a1.5 1.5 0 0 0 0-2.1L19.6 4.5a1.5 1.5 0 0 0-2.1 0L7 15v5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                    <form th:action="@{/courses/delete/{id}(id=${c.id})}" method="post" style="display:inline;" onsubmit="return confirm('Are you sure to delete?');">
+                        <button type="submit" class="tool" title="Xóa" style="background:none; border:none; cursor:pointer; color:inherit;">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 7h12M10 7V5h4v2m-7 0 1 14h8l1-14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card__body">
+                <div class="card__name" th:text="${c.lecturerName}"></div>
+                <div class="meta">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 10.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" fill="currentColor"/>
+                    </svg>
+                    <span th:text="${c.categoryName}"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
