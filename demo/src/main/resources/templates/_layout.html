@@ -233,6 +233,56 @@
 			border:1px solid var(--border);
 			box-shadow:none;
 		}
+		/* dropdown user */
+		.user-menu{
+			position:relative;
+			padding-bottom:10px;
+		}
+		.user-toggle{
+			border-radius:999px;
+			border:1px solid var(--border);
+			background:var(--card);
+			padding:8px 12px;
+			font-size:13px;
+			font-weight:800;
+			cursor:pointer;
+			display:flex;
+			align-items:center;
+			gap:6px;
+		}
+		.user-toggle span{
+			max-width:160px;
+			text-overflow:ellipsis;
+			white-space:nowrap;
+			overflow:hidden;
+		}
+		.user-menu__dropdown{
+			position:absolute;
+			right:0;
+			top:calc(100% - 10px);
+			min-width:200px;
+			background:var(--card);
+			border-radius:14px;
+			box-shadow:var(--shadow);
+			border:1px solid var(--border);
+			padding:6px 0;
+			padding-top:16px;
+			font-size:13px;
+			display:none;
+			z-index:30;
+		}
+		.user-menu:hover .user-menu__dropdown{
+			display:block;
+		}
+		.user-menu__item{
+			padding:8px 14px;
+			cursor:pointer;
+			display:block;
+			text-decoration:none;
+		}
+		.user-menu__item:hover{
+			background:rgba(15,23,42,.04);
+		}
 		.footer{
 			margin-top:26px;
 			padding:18px 0 28px;
@@ -251,12 +301,31 @@
 
 		<nav class="nav">
 			<a th:href="@{/home}" th:classappend="${activeTab} == 'home' ? ' is-active' : ''">Home</a>
-			<a th:href="@{/courses}" th:classappend="${activeTab} == 'courses' ? ' is-active' : ''">Courses</a>
-			<a th:href="@{/course/create}" th:classappend="${activeTab} == 'create' ? ' is-active' : ''">Add Course</a>
+			<a th:if="${session.currentUser != null}"
+			   th:href="@{/courses}" th:classappend="${activeTab} == 'courses' ? ' is-active' : ''">Courses</a>
+			<a th:if="${session.currentUser != null}"
+			   th:href="@{/my-courses}" th:classappend="${activeTab} == 'myCourses' ? ' is-active' : ''">My Courses</a>
+			<a th:if="${session.currentUser != null}"
+			   th:href="@{/course/create}" th:classappend="${activeTab} == 'create' ? ' is-active' : ''">Add Course</a>
 		</nav>
 
 		<div class="actions">
-			<a class="btn" th:href="@{/course/create}">+ New Session</a>
+			<a class="btn" th:if="${session.currentUser != null}" th:href="@{/course/create}">+ New Session</a>
+			<a class="btn btn-ghost" th:if="${session.currentUser == null}" th:href="@{/register}">Register</a>
+			<a class="btn" th:if="${session.currentUser == null}" th:href="@{/login}">Login</a>
+
+			<div class="user-menu" th:if="${session.currentUser != null}">
+				<button class="user-toggle" type="button">
+					<span th:text="${session.currentUser.name}">User Name</span>
+				</button>
+				<div class="user-menu__dropdown">
+					<a class="user-menu__item" th:href="@{/my-courses}">My upcoming Course</a>
+					<a class="user-menu__item" th:href="@{/my-courses-going}">Course I am going</a>
+					<a class="user-menu__item" th:href="@{/my-followings}">Lecture I am Following</a>
+					<a class="user-menu__item" th:href="@{/logout}">Logout</a>
+				</div>
+			</div>
+
 			<button class="iconbtn" type="button" title="Theme">
 				<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 					<path d="M12 3a7 7 0 0 0 0 14 7 7 0 0 0 0-14Z" stroke="currentColor" stroke-width="2"/>

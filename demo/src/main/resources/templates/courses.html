@@ -45,7 +45,7 @@
 			<tbody>
 				<tr th:each="c, stat : ${courses}">
 					<td class="num" th:text="${stat.count}"></td>
-					<td th:text="${c.lecturerName}"></td>
+					<td th:text="${c.lecturer != null ? c.lecturer.name : 'Unknown'}"></td>
 					<td th:text="${c.place}"></td>
 					<td th:text="${c.categoryName}"></td>
 					<td th:text="${c.startDate != null ? #temporals.format(c.startDate, 'dd/MM/yyyy HH:mm') : ''}"></td>

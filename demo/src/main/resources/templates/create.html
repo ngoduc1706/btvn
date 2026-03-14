@@ -12,13 +12,9 @@
 	<div class="formwrap">
 		<div class="formcard">
 			<h1 class="formtitle">Add Course</h1>
-			<p class="formsub">Create a new session.</p>
+			<p class="formsub">Giảng viên đã đăng nhập sẽ là người dạy khóa học này.</p>
 
 			<form th:action="@{/course/create}" th:object="${course}" method="post">
-				<div class="field">
-					<label class="label" for="lecturerName">Lecture Name</label>
-					<input class="input" type="text" th:field="*{lecturerName}" id="lecturerName" placeholder="Lecturer name" required>
-				</div>
 				<div class="field">
 					<label class="label" for="categoryName">Category Name</label>
 					<input class="input" type="text" th:field="*{categoryName}" id="categoryName" placeholder="Category" required>

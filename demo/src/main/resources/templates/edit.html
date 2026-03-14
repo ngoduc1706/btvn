@@ -16,8 +16,8 @@
 
 			<form th:action="@{/courses/edit/{id}(id=${course.id})}" th:object="${course}" method="post">
 				<div class="field">
-					<label class="label" for="lecturerName">Lecture Name</label>
-					<input class="input" type="text" th:field="*{lecturerName}" id="lecturerName" required>
+					<label class="label" for="lectureName">Lecture Name</label>
+					<input class="input" type="text" th:field="*{lectureName}" id="lectureName" readonly>
 				</div>
 				<div class="field">
 					<label class="label" for="categoryName">Category Name</label>

@@ -5,25 +5,34 @@ import java.util.List;
 import java.util.Optional;
 
 import com.example.demo.models.Course;
+import com.example.demo.models.User;
 import com.example.demo.repositories.CourseRepository;
+import com.example.demo.repositories.UserRepository;
 
 import org.springframework.stereotype.Service;
 
 @Service
 public class CourseService {
 	private final CourseRepository courseRepository;
+	private final UserRepository userRepository;
 
-	public CourseService(CourseRepository courseRepository) {
+	public CourseService(CourseRepository courseRepository, UserRepository userRepository) {
 		this.courseRepository = courseRepository;
+		this.userRepository = userRepository;
 	}
 
 	public List<Course> findAll() {
 		return courseRepository.findAllByOrderByStartDateAscIdAsc();
 	}
 
+	public List<Course> findByLecturer(User lecturer) {
+		return courseRepository.findByLecturerOrderByStartDateAscIdAsc(lecturer);
+	}
+
 	public Course add(Course input) {
 		Course c = new Course();
-		c.setLecturerName(input.getLecturerName());
+		c.setLecturer(input.getLecturer());
+		c.setLectureName(input.getLecturer().getUserName());
 		c.setCategoryName(input.getCategoryName());
 		c.setPlace(input.getPlace());
 		c.setStartDate(input.getStartDate());
@@ -34,6 +43,10 @@ public class CourseService {
 		return courseRepository.findById(id);
 	}
 
+	public Optional<User> findLecturerById(long id) {
+		return userRepository.findById(id);
+	}
+
 	public void deleteById(long id) {
 		courseRepository.deleteById(id);
 	}
@@ -42,10 +55,11 @@ public class CourseService {
 		Optional<Course> opt = courseRepository.findById(id);
 		if (opt.isEmpty()) return null;
 		Course c = opt.get();
-		c.setLecturerName(input.getLecturerName());
+		// Không đổi giảng viên khi chỉnh sửa, chỉ đổi thông tin khóa học
 		c.setCategoryName(input.getCategoryName());
 		c.setPlace(input.getPlace());
 		c.setStartDate(input.getStartDate());
+		// Giữ nguyên lecture_name (không thay đổi)
 		return courseRepository.save(c);
 	}
 

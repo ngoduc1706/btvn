@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{_layout}">
+<head>
+    <meta charset="utf-8">
+    <title>Login - BigSchool</title>
+</head>
+<body>
+<div layout:fragment="content" class="container">
+    <div class="formwrap">
+        <div class="formcard">
+            <h1 class="formtitle">Access to BigSchool system</h1>
+            <p class="formsub">Đăng nhập bằng tài khoản giảng viên.</p>
+
+            <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+            <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+
+            <form th:action="@{/login}" th:object="${user}" method="post">
+                <div class="field">
+                    <label class="label" for="userName">User name</label>
+                    <input class="input" type="text" th:field="*{userName}" id="userName" placeholder="username" required>
+                </div>
+                <div class="field">
+                    <label class="label" for="password">Password</label>
+                    <input class="input" type="password" th:field="*{password}" id="password" placeholder="********" required>
+                </div>
+                <div class="actions-row">
+                    <button class="btn" type="submit">Login</button>
+                    <a class="btn btn-ghost" th:href="@{/register}">Register</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+

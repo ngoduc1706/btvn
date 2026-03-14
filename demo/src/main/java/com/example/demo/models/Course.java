@@ -7,6 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 import org.springframework.format.annotation.DateTimeFormat;
@@ -18,8 +20,10 @@ public class Course {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@Column(name = "lecture_name")
-	private String lecturerName;
+	/** Giảng viên tạo khóa học, liên kết tới bảng users. */
+	@ManyToOne
+	@JoinColumn(name = "lecture_id")
+	private User lecturer;
 
 	@Column(name = "category_name")
 	private String categoryName;
@@ -30,11 +34,14 @@ public class Course {
 	@DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
 	private LocalDateTime startDate;
 
+	@Column(name = "lecture_name")
+	private String lectureName;
+
 	public Course() {}
 
-	public Course(Long id, String lecturerName, String categoryName, String place, LocalDateTime startDate) {
+	public Course(Long id, User lecturer, String categoryName, String place, LocalDateTime startDate) {
 		this.id = id;
-		this.lecturerName = lecturerName;
+		this.lecturer = lecturer;
 		this.categoryName = categoryName;
 		this.place = place;
 		this.startDate = startDate;
@@ -48,12 +55,12 @@ public class Course {
 		this.id = id;
 	}
 
-	public String getLecturerName() {
-		return lecturerName;
+	public User getLecturer() {
+		return lecturer;
 	}
 
-	public void setLecturerName(String lecturerName) {
-		this.lecturerName = lecturerName;
+	public void setLecturer(User lecturer) {
+		this.lecturer = lecturer;
 	}
 
 	public String getPlace() {
@@ -78,6 +85,14 @@ public class Course {
 
 	public void setStartDate(LocalDateTime startDate) {
 		this.startDate = startDate;
+	}
+
+	public String getLectureName() {
+		return lectureName;
+	}
+
+	public void setLectureName(String lectureName) {
+		this.lectureName = lectureName;
 	}
 }
 
